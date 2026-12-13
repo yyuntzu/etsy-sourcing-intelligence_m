@@ -1,0 +1,83 @@
+{
+  "collection_date": "2026-12-12",
+  "listings": 13683,
+  "usd_listings": 10882,
+  "decisions": {
+    "SOURCE": 0,
+    "TEST": 13,
+    "VALIDATE": 99,
+    "WATCH": 1009,
+    "AVOID": 604
+  },
+  "usd_decisions": {
+    "SOURCE": 0,
+    "TEST": 11,
+    "VALIDATE": 84,
+    "WATCH": 820,
+    "AVOID": 470
+  },
+  "searches": 59,
+  "search_observations": 15944,
+  "segments_by_representative_currency": {
+    "AUD": 18,
+    "CAD": 55,
+    "CHF": 4,
+    "EUR": 93,
+    "GBP": 52,
+    "HKD": 3,
+    "IDR": 11,
+    "ILS": 11,
+    "INR": 21,
+    "MAD": 13,
+    "MXN": 22,
+    "MYR": 3,
+    "NZD": 3,
+    "PHP": 3,
+    "SEK": 1,
+    "SGD": 1,
+    "TRY": 22,
+    "USD": 1385,
+    "VND": 4
+  },
+  "usd_shop_metrics": {
+    "available": 9152,
+    "same_day": 6801
+  },
+  "leading_usd_test_segments": [
+    {
+      "label": "Talavera Ceramic Dinnerware Set",
+      "evidence": 82.6,
+      "opportunity": 61.2,
+      "listings": 34
+    },
+    {
+      "label": "Talavera Blue White Ceramic Spoon Rest",
+      "evidence": 80.9,
+      "opportunity": 63.1,
+      "listings": 13
+    },
+    {
+      "label": "Rustic Ceramic Mug",
+      "evidence": 78.9,
+      "opportunity": 64.4,
+      "listings": 27
+    },
+    {
+      "label": "Talavera Neutral Ceramic Spoon Rest",
+      "evidence": 76.8,
+      "opportunity": 60.3,
+      "listings": 15
+    },
+    {
+      "label": "Talavera Multicolor Ceramic Planter",
+      "evidence": 75.1,
+      "opportunity": 60.3,
+      "listings": 17
+    }
+  ],
+  "private_export_sha256": {
+    "gtm-data-2026-12-12.json": "22cca44d21caa09839b3a7c5053801296999fb9b0e86f136e0083baeb158d4e5",
+    "market-segments-2026-12-12.csv": "ef0aeff913dbd4552ac6c943812c2149cc3d50004c0888ae92d02046ae70f1d1"
+  },
+  "verification_scope": "Local exports reconciled with the published BigQuery verification receipt. English Looker Studio Executive Decision page checked separately on 2026-12-13."
+}

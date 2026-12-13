@@ -1,0 +1,68 @@
+{
+  "collection_date": "2026-09-24",
+  "source_file": "latest_gtm_data_2026-09-24.json",
+  "source_sha256": "b6d96d5967993c1b2eb5ee784e07e59ebfcf04e6d5172b7f7c63b3684695f3f4",
+  "verification_scope": "Fresh Etsy collection, BigQuery load, 15 dbt models and 18 tests, export verification, and live dashboard KPI reconciliation.",
+  "opportunity_segments": 1648,
+  "unique_competitor_listings": 13689,
+  "competitor_rows": 13689,
+  "evidence_adjusted_decisions": {
+    "SOURCE": 0,
+    "TEST": 13,
+    "VALIDATE": 90,
+    "WATCH": 888,
+    "AVOID": 657
+  },
+  "segments_by_representative_currency": {
+    "AUD": 13,
+    "CAD": 42,
+    "CHF": 2,
+    "DKK": 2,
+    "EUR": 107,
+    "GBP": 60,
+    "HKD": 4,
+    "IDR": 6,
+    "ILS": 8,
+    "INR": 11,
+    "MAD": 21,
+    "MXN": 15,
+    "MYR": 1,
+    "NZD": 1,
+    "PHP": 1,
+    "SGD": 1,
+    "TRY": 21,
+    "USD": 1330,
+    "VND": 2
+  },
+  "collection": {
+    "queries_completed": 59,
+    "listing_observations": 15944,
+    "shops_refreshed": 2169,
+    "shops_observed": 6534
+  },
+  "dashboard_usd": {
+    "collection_date": "2026-09-24",
+    "listing_rows": 10935,
+    "segments": 1330,
+    "decisions": {
+      "SOURCE": 0,
+      "TEST": 13,
+      "VALIDATE": 81,
+      "WATCH": 714,
+      "AVOID": 522
+    },
+    "shop_coverage_pct": 69.81252857796068,
+    "candidate_segment_keys": 94,
+    "candidate_display_groups": 92
+  },
+  "shop_freshness_listing_rows": {
+    "fresh_shop_listing_rows": 9150,
+    "historical_shop_listing_rows": 222,
+    "missing_shop_listing_rows": 4317
+  },
+  "limitations": [
+    "Mixed currencies are present; segment prices are not currency-normalized.",
+    "Shop coverage includes historical metrics; only 2,169 shops were freshly collected due to API quota.",
+    "Decision labels are heuristic screening outputs, not validated demand or sourcing outcomes."
+  ]
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etsy 採購情報｜資料流導覽</title>
+<style>
+:root{color-scheme:light;--ink:#192e2a;--muted:#4b625c;--paper:#f3f5ee;--line:#c7d5cb;--green:#004c40;--mint:#e0f1e9;--gold:#fff2d2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:1160px;margin:auto;padding:24px}header{background:#123b32;color:#fff;border-radius:20px;padding:32px clamp(22px,5vw,60px)}header p{color:#d4ebe1;max-width:50em}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.18;margin-bottom:16px}h2{font-size:1.5rem;margin-bottom:12px}h3{font-size:1rem;margin-bottom:6px}p:last-child{margin-bottom:0}
+nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0}a{color:var(--green);text-underline-offset:3px}
+section{margin:18px 0;background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:0}.flow li{position:relative;border:1px solid var(--line);border-radius:12px;background:#f8fbf8;padding:13px}.flow li+li::before{content:"→";position:absolute;left:-24px;top:calc(50% - .85em);width:23px;text-align:center;color:var(--green);font-weight:750}.flow .store{background:var(--mint)}
+.flow p,.branch,.small,footer{font-size:.9rem;color:var(--muted)}.branch{border-left:3px solid #56967e;padding:10px 14px;margin:12px 0 0;background:#eff7f2}
+.callout{background:var(--gold);border-color:#e0ca8f}.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{border:1px solid var(--line);border-radius:12px;padding:14px}
+code{font-size:.89em;overflow-wrap:anywhere;background:#edf3ef;padding:.07em .25em;border-radius:4px}
+ol.steps{padding-left:1.45em;margin-bottom:0}.steps li{padding:0 0 .6em .35em}.steps li::marker{font-weight:750;color:var(--green)}
+table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th:first-child{width:26%}tr:last-child td{border-bottom:0}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:700;color:var(--green)}details p{margin-top:8px}
+@media(max-width:800px){.flow{grid-template-columns:1fr;gap:19px}.flow li+li::before{content:"↓";left:11px;top:-21px}.columns{grid-template-columns:1fr}}
+@media(max-width:480px){main{padding:12px}th,td{padding:7px 5px}}
+@media print{body{background:white}section,.flow li{break-inside:avoid}header{background:white;color:var(--ink);padding:0}header p{color:var(--ink)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Etsy 採購情報資料流</h1>
+<p>把 Etsy 公開搜尋與店鋪資料存成每日快照，在 BigQuery 裡整理和評分，再交給 Looker Studio 或匯出成檔案，供採購前評估。</p>
+</header>
+<nav aria-label="頁面章節"><a href="#map">架構圖</a><a href="#inventory">編輯與庫存</a><a href="#scripts">腳本與函式</a><a href="#storage">儲存位置</a></nav>
+<section id="map">
+<h2>架構圖</h2>
+<ol class="flow" aria-label="主要資料流，由左往右">
+<li><h3>Etsy Open API v3</h3><p>讀取上架商品與店鋪資料。</p><code>client.py</code></li>
+<li class="store"><h3>本機 JSONL 快照</h3><p>按 UTC 日期和搜尋條件存檔，一行一筆。</p><code>collector.py → io.py</code></li>
+<li class="store"><h3>BigQuery 原始表</h3><p>保留採集欄位及 Etsy 原始 JSON。</p><code>bq_loader.py</code></li>
+<li class="store"><h3>BigQuery 分析層</h3><p>清理、去重、補店鋪資料、分群及評分。</p><code>dbt/models/</code></li>
+<li><h3>報表與匯出</h3><p>Looker Studio 讀分析表。兩支匯出腳本寫出 JSON 和 CSV。</p></li>
+</ol>
+<p class="branch"><strong>選用支線</strong>　從本機 JSONL 經 <code>gcs_loader.py</code> 複製到 Google Cloud Storage。這是雲端 data lake 的位置。本機 JSONL 扮演原始落地區。BigQuery 是 data warehouse，包含原始表與分析層。主要載入路徑是本機直接進 BigQuery。</p>
+</section>
+<section id="inventory" class="callout">
+<h2>編輯後，庫存怎麼回流？</h2>
+<p><strong>目前沒有庫存回寫流程，也沒有找到這條管線管理的庫存主檔。</strong> Etsy 商品回應裡的 <code>raw_json.quantity</code> 是採集當下看到的數量。它隨原始 JSON 留在快照與 BigQuery 原始表。分析層的商品事實表和報表沒有把它當成可編輯的庫存欄位。</p>
+<p>編輯 JSON、CSV、Excel 或 Looker Studio 後，資料不會自動同步回 Etsy 或本機快照。上游數字更新是靠再次呼叫 API 採集，以同一天執行時產生的同名 JSONL 可被覆寫。另有一個手動例外：如果直接修改<strong>原始 JSONL</strong> 再重跑一般 BigQuery loader，修改過的列會被追加進原始表，舊列仍在。</p>
+</section>
+<section id="scripts">
+<h2>腳本與函式，依執行順序</h2>
+<ol class="steps">
+<li><a href="../config/queries.yaml">config/queries.yaml</a> 定義搜尋關鍵字和市場條件。<a href="../src/etsy_sourcing/collector.py">collector.py</a> 的 <code>main() → collect() → load_config()</code> 讀設定，<code>infer_product_family()</code> 補商品大類。</li>
+<li><a href="../src/etsy_sourcing/client.py">client.py</a> 的 <code>iter_active_listings() → find_active_listings() → _get()</code> 以 <code>limit</code>／<code>offset</code> 分頁讀 <code>GET /listings/active</code>。<code>get_shop() → _get()</code> 依店鋪 ID 讀 <code>GET /shops/{shop_id}</code>。兩個路徑都接在 <code>https://openapi.etsy.com/v3/application</code> 後面。</li>
+<li><a href="../src/etsy_sourcing/io.py">io.py</a> 的 <code>write_jsonl()</code> 用 <code>json.dumps()</code> 把 Python dict 轉成每行一筆 JSON。商品列外層有日期、搜尋 ID、排名、商品 ID 和店鋪 ID，Etsy 回應放在 <code>raw_json</code>。店鋪列有日期和店鋪 ID，搭配店鋪的 <code>raw_json</code>。</li>
+<li><a href="../src/etsy_sourcing/bq_loader.py">bq_loader.py</a> 的 <code>main() → load() → rows()</code> 準備表結構，用 <code>json.loads()</code> 讀每行，再把巢狀 <code>raw_json</code> 轉成字串，供 <code>insert_rows_json()</code> 每批最多 500 列追加。選用的 <a href="../src/etsy_sourcing/gcs_loader.py">gcs_loader.py</a> 使用 <code>main() → upload_from_filename()</code> 複製原檔。</li>
+<li><a href="../dbt/dbt_project.yml">dbt</a> 在 BigQuery 跑下列 SQL 模型。前兩層是 view，事實表與其他 mart 是 table。</li>
+</ol>
+<div class="columns">
+<div class="panel">
+<h3>整理到商品事實表</h3>
+<p><code>listings_raw → stg_etsy_listings</code> 拆出標題、價格、幣別等欄位。</p>
+<p><code>stg_etsy_listings → int_listing_classification</code> 分類商品，另一支 <code>int_listing_search_observations</code> 保留它在哪些搜尋出現。兩支進 <code>int_deduplicated_listings</code>，整理成每天每件商品一筆。</p>
+<p><code>shops_raw → stg_etsy_shops → int_shop_metrics</code> 整理店鋪指標。<code>fct_listing_snapshot</code> 把商品與店鋪合在一起，挑商品採集當天或之前最近的店鋪資料。找不到仍保留商品。</p>
+</div>
+<div class="panel">
+<h3>從商品事實表到報表</h3>
+<p><code>fct_listing_snapshot → mart_market_segments → mart_sourcing_opportunities → mart_opportunity_evidence</code> 依商品特徵分群，算市場分數，再用證據調整採購建議。</p>
+<p><code>mart_opportunity_evidence → mart_sourcing_shortlist</code> 整理候選清單。同一份證據和商品事實表也供 <code>mart_competitor_listings</code> 做競品排序。</p>
+<p>搜尋觀測與商品事實表進 <code>mart_market_scope_benchmarks → mart_mexican_vs_market</code>。比較結果、候選清單與競品表匯入 <code>mart_looker_studio_gtm</code>。</p>
+</div>
+</div>
+<ol class="steps" start="6">
+<li><a href="../looker-studio/dashboard_latest.sql">dashboard_latest.sql</a> 從 <code>mart_looker_studio_gtm</code> 讀最新日期的 USD 列。<a href="../scripts/export_latest_gtm_data.py">export_latest_gtm_data.py</a> 的 <code>main() → records() → clean()</code> 把同一 mart 的最新日期整理成 <code>summary</code>、<code>opportunities</code>、<code>competitors</code> 三塊 JSON。<a href="../scripts/export_market_segments.py">export_market_segments.py</a> 的 <code>main()</code> 從 <code>mart_opportunity_evidence</code> 查最新分群並寫成 CSV。兩支匯出各自依查詢條件取資料，沒有套用儀表板的 USD 篩選。</li>
+</ol>
+<details>
+<summary>2026-09-24 一次性更新腳本</summary>
+<p><a href="../scripts/refresh_etsy_market.py">refresh_etsy_market.py</a> 會重用當天已驗證的快照，或擷取商品並依 API 額度優先更新涵蓋較多商品的店鋪。新一批資料載入 BigQuery 後，先在工作資料集執行 dbt、核對匯出，再發布到報表用的資料表。本機執行紀錄依日期存放在 <code>output/refresh-runs/</code>。</p>
+</details>
+</section>
+<section id="storage">
+<h2>檔案與資料表存在哪裡</h2>
+<table>
+<thead><tr><th scope="col">資料</th><th scope="col">位置</th></tr></thead>
+<tbody>
+<tr><td>本機原始商品</td><td><code>etsy-data/raw/listings/collection_date=YYYY-MM-DD/&lt;query_id&gt;.jsonl</code><br>原始商品快照由擷取流程在本機產生。</td></tr>
+<tr><td>本機原始店鋪</td><td><code>etsy-data/raw/shops/collection_date=YYYY-MM-DD/shops.jsonl</code></td></tr>
+<tr><td>雲端 data lake</td><td><code>gs://&lt;GCS_BUCKET&gt;/raw/</code>，保留商品／店鋪子目錄。以上傳設定為準，本次未確認 bucket 內容。</td></tr>
+<tr><td>Data warehouse</td><td>BigQuery <code>&lt;GCP_PROJECT_ID&gt;.&lt;BQ_RAW_DATASET&gt;.{listings_raw, shops_raw}</code>（預設 dataset <code>etsy_raw</code>）。dbt 分析層由 <code>BQ_ANALYTICS_DATASET</code> 指定，範本預設 <code>etsy_analytics</code>，目前專案儀表板 SQL 指向 <code>eccomerce_analyst</code>。</td></tr>
+<tr><td>本機分析匯出</td><td>預設 <code>output/exports/gtm-data-YYYY-MM-DD.json</code>、<code>output/exports/market-segments-YYYY-MM-DD.csv</code>。日期取自 BigQuery 的最新快照，可用 <code>--output</code> 指定其他路徑。展示版收錄 <a href="DECEMBER_SNAPSHOT.md">12 月結果</a> 與 <a href="RESULTS.md">9 月基準</a>。</td></tr>
+</tbody>
+</table>
+</section>
+<footer>依目前工作目錄的程式、SQL 與本機快照整理。路徑以專案根目錄為基準，collector 的原始檔根目錄可用 <code>RAW_DATA_DIR</code> 設定。</footer>
+</main>
+</body>
+</html>

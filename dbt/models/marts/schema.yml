@@ -1,0 +1,182 @@
+version: 2
+
+models:
+  - name: mart_market_scope_benchmarks
+    description: One row per date, normalized product, market scope, and currency for direct Mexican, control, aesthetic, purchase-intent, and adjacent-market comparison.
+    columns:
+      - name: collection_date
+        description: UTC collection date used to identify the snapshot. The not-null test catches rows that cannot be assigned to a snapshot date.
+        tests: [not_null]
+      - name: market_scope
+        description: Search-market category. The accepted-values test catches labels outside the configured taxonomy.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['mexican_direct', 'category_control', 'aesthetic', 'purchase_intent', 'adjacent', 'unclassified']
+
+  - name: mart_mexican_vs_market
+    description: Side-by-side descriptive comparison of Mexican-positioned and broader-market search observations; differences are not causal estimates.
+    columns:
+      - name: collection_date
+        description: UTC collection date used to identify the snapshot. The not-null test catches rows that cannot be assigned to a snapshot date.
+        tests: [not_null]
+      - name: product_family
+        description: Product family used to group the market comparison. The not-null test catches results missing this grouping dimension.
+        tests: [not_null]
+
+  - name: mart_sourcing_opportunities
+    description: One row per daily product segment with GTM opportunity scores and a sourcing decision.
+    columns:
+      - name: collection_date
+        description: UTC collection date used to identify the snapshot. The not-null test catches rows that cannot be assigned to a snapshot date.
+        tests: [not_null]
+      - name: market_opportunity_score
+        description: Initial market opportunity score. The not-null test catches segments with no computed score.
+        tests: [not_null]
+      - name: market_decision_v1
+        description: Initial decision before evidence adjustment. The accepted-values test catches unknown initial decision codes.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['SOURCE_CANDIDATE', 'TEST_CANDIDATE', 'WATCH', 'AVOID']
+
+  - name: mart_opportunity_evidence
+    description: Opportunity scores enriched with sample size, search-market coverage, snapshot history, stability, and evidence-adjusted recommendations.
+    columns:
+      - name: evidence_score
+        description: Evidence score used to qualify the opportunity. The not-null test catches segments with no computed evidence score.
+        tests: [not_null]
+      - name: evidence_quality
+        description: Evidence tier. The accepted-values test catches values outside HIGH, MEDIUM, and LOW.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['HIGH', 'MEDIUM', 'LOW']
+      - name: recommended_decision
+        description: Evidence-adjusted decision. The accepted-values test catches unsupported decision codes.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['SOURCE', 'TEST', 'VALIDATE', 'WATCH', 'AVOID']
+
+  - name: mart_sourcing_shortlist
+    description: Evidence-adjusted supplier-validation shortlist with price bands, screening landed-cost targets, and category-specific validation plans.
+    columns:
+      - name: recommended_decision
+        description: Evidence-adjusted decision carried to the shortlist. The not-null test catches supplier candidates without a decision.
+        tests: [not_null]
+      - name: supplier_validation_status
+        description: Supplier-validation workflow status. The accepted-values test enforces the current NOT_STARTED placeholder.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['NOT_STARTED']
+
+  - name: mart_competitor_listings
+    description: Listing-level competitor detail enriched with its segment benchmark and relative positioning.
+    columns:
+      - name: listing_id
+        description: Etsy listing identifier. The not-null test catches rows that cannot be associated with a listing.
+        tests: [not_null]
+      - name: collection_date
+        description: UTC collection date used to identify the snapshot. The not-null test catches rows that cannot be assigned to a snapshot date.
+        tests: [not_null]
+      - name: competitor_position
+        description: Relative pricing and demand position. The accepted-values test catches unsupported positioning labels.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['PROVEN_PREMIUM', 'DEMAND_LEADER', 'PREMIUM_LOW_PROOF', 'LOW_END_WEAK', 'MARKET_MIDDLE']
+
+  - name: mart_looker_studio_gtm
+    description: Wide listing-grain table designed as the single BigQuery data source for the Looker Studio GTM dashboard.
+    columns:
+      - name: collection_date
+        description: UTC collection date used to identify the snapshot. The not-null test catches rows that cannot be assigned to a snapshot date.
+        tests: [not_null]
+        granularity: day
+        dimension:
+          type: time
+      - name: segment_key
+        description: Dated product segment identifier. The not-null test catches listing rows that cannot be assigned to a segment.
+        tests: [not_null]
+      - name: listing_id
+        description: Etsy listing identifier. The not-null test catches rows that cannot be associated with a listing.
+        tests: [not_null]
+      - name: product_family
+        dimension: {type: categorical}
+      - name: product_type
+        dimension: {type: categorical}
+      - name: style
+        dimension: {type: categorical}
+      - name: pattern
+        dimension: {type: categorical}
+      - name: material
+        dimension: {type: categorical}
+      - name: color_family
+        dimension: {type: categorical}
+      - name: vessel_type
+        dimension: {type: categorical}
+      - name: currency
+        dimension: {type: categorical}
+      - name: recommended_decision
+        dimension: {type: categorical}
+      - name: evidence_quality
+        dimension: {type: categorical}
+    semantic_model:
+      enabled: true
+    agg_time_dimension: collection_date
+    derived_semantics:
+      entities:
+        - name: etsy_listing_snapshot
+          type: primary
+          expr: "concat(cast(collection_date as string), '|', cast(listing_id as string))"
+    metrics:
+      - name: etsy_distinct_listings
+        label: Etsy distinct listings
+        description: Distinct priced listings in the requested dates. A listing seen on multiple dates counts once when dates are rolled up.
+        type: simple
+        agg: count_distinct
+        expr: listing_id
+      - name: etsy_market_segments
+        label: Etsy market segment snapshots
+        description: Sum of the dashboard segment_count flag. The same segment observed on two dates counts twice.
+        type: simple
+        agg: sum
+        expr: "case when is_segment_representative then 1 else 0 end"
+      - name: etsy_source_segments
+        label: Etsy SOURCE segments
+        description: Representative segment snapshots with the evidence-adjusted SOURCE decision.
+        type: simple
+        agg: sum
+        expr: "case when is_segment_representative and recommended_decision = 'SOURCE' then 1 else 0 end"
+      - name: etsy_test_segments
+        label: Etsy TEST segments
+        description: Representative segment snapshots with the evidence-adjusted TEST decision.
+        type: simple
+        agg: sum
+        expr: "case when is_segment_representative and recommended_decision = 'TEST' then 1 else 0 end"
+      - name: etsy_validate_segments
+        label: Etsy VALIDATE segments
+        description: Representative segment snapshots with the evidence-adjusted VALIDATE decision.
+        type: simple
+        agg: sum
+        expr: "case when is_segment_representative and recommended_decision = 'VALIDATE' then 1 else 0 end"
+      - name: etsy_avg_evidence_score
+        label: Etsy average segment evidence score
+        description: Unweighted mean of evidence scores across representative segment snapshots.
+        type: simple
+        agg: average
+        expr: "case when is_segment_representative then evidence_score end"
+      - name: etsy_shop_metrics_coverage
+        label: Etsy shop metrics coverage
+        description: Fraction of priced listing snapshots with current or historical shop metrics, including missing rows in the denominator.
+        type: simple
+        agg: average
+        expr: "case when shop_metrics_collection_date is not null then 1.0 else 0.0 end"
+      - name: etsy_avg_usd_listing_price
+        label: Etsy average USD listing price
+        description: Mean asking price per USD listing snapshot. No currency conversion is applied.
+        type: simple
+        agg: average
+        expr: "case when currency = 'USD' then listing_price end"

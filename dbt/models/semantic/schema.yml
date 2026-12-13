@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: etsy_time_spine
+    description: Continuous daily calendar covering the observed Etsy GTM snapshot dates.
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        granularity: day

@@ -1,0 +1,386 @@
+{
+  "created_utc": "2026-12-13T20:20:01.322148+00:00",
+  "file_count_excluding_manifest": 76,
+  "files": [
+    {
+      "path": ".agents/skills/etsy-market-refresh/SKILL.md",
+      "bytes": 2899,
+      "sha256": "8e137569640e1ab2282f015f000e3e6d23ccff64b52d1808b7abb8f29d82b812"
+    },
+    {
+      "path": ".agents/skills/etsy-market-refresh/references/executive-brief.md",
+      "bytes": 885,
+      "sha256": "c03bf6ca08def4cc37b1abef732b7b67900e6d40fba230ec6694d11dc81c20c5"
+    },
+    {
+      "path": ".env.example",
+      "bytes": 300,
+      "sha256": "387c1ac02fa3ab357356150eebe72ee1422f6f9a660fc940f782f2d5becfb4fe"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 894,
+      "sha256": "6f80a641058d1b38ce56688739b5345799091c50d627e10b507e28ba73a22c94"
+    },
+    {
+      "path": "Makefile",
+      "bytes": 499,
+      "sha256": "7c0a729de2aef9c5c0aaee81c6b16b2bda7559ed37243a7c3dabe62f105daa7c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8509,
+      "sha256": "b23bb1cfb02a34144551ecb9744b2f7ca7fcbfafa8d4a44e83564e543fc90efd"
+    },
+    {
+      "path": "config/queries.yaml",
+      "bytes": 9882,
+      "sha256": "3551a49da858a696ea2a9b720c0df2ae2d839d5e0b9ba519dfc3d39a038985b6"
+    },
+    {
+      "path": "dbt/dbt_project.yml",
+      "bytes": 236,
+      "sha256": "f1be707e65c1a063552feba23cb2f66be2ccbad586258d992a411285b012c10d"
+    },
+    {
+      "path": "dbt/models/intermediate/int_deduplicated_listings.sql",
+      "bytes": 1339,
+      "sha256": "128f3cbd25eae96bf88147f25153462215776a6c59a96fcfc2e1827a3a411eb1"
+    },
+    {
+      "path": "dbt/models/intermediate/int_listing_classification.sql",
+      "bytes": 7500,
+      "sha256": "51a8778ab7583057c897af7dc42465a6b6e9006dea2a846bf360991ee876b20b"
+    },
+    {
+      "path": "dbt/models/intermediate/int_listing_search_observations.sql",
+      "bytes": 367,
+      "sha256": "2fea2ef772d022128819a0ba9e8f449e8e9575968aa29726d06bcc26d424eb80"
+    },
+    {
+      "path": "dbt/models/intermediate/int_shop_metrics.sql",
+      "bytes": 423,
+      "sha256": "21b632b52f39edb4078a10d6d1f472de50c23f59d48959c1c8cca60497be46f5"
+    },
+    {
+      "path": "dbt/models/marts/fct_listing_snapshot.sql",
+      "bytes": 1735,
+      "sha256": "df38a5642c44c04b2a447f7780937e0cbe07eecb6ce7eb290d7c00a809c04e09"
+    },
+    {
+      "path": "dbt/models/marts/mart_competitor_listings.sql",
+      "bytes": 2519,
+      "sha256": "0c01606e4a853ee2736ac2cc81f05653b3d09227f811ca71a98fd679e751991c"
+    },
+    {
+      "path": "dbt/models/marts/mart_looker_studio_gtm.sql",
+      "bytes": 3342,
+      "sha256": "86ba6172db2ce22919b301351dee2a3ad4076ed5507adcb404ce3ac05b8231d1"
+    },
+    {
+      "path": "dbt/models/marts/mart_market_scope_benchmarks.sql",
+      "bytes": 1159,
+      "sha256": "eac7e60c1d3aa95b87c99b46dc9ad6750cbc7719ed6021f36c63f6cccd159711"
+    },
+    {
+      "path": "dbt/models/marts/mart_market_segments.sql",
+      "bytes": 2779,
+      "sha256": "522f8452360e5e8f858c7df853892feb466bfae1fdf9e710f0df38d6ebd0cef2"
+    },
+    {
+      "path": "dbt/models/marts/mart_mexican_vs_market.sql",
+      "bytes": 2200,
+      "sha256": "37bb03993d41bb2c83d9091a1582c0f1392169c3021199b087a28ba5bbd8573d"
+    },
+    {
+      "path": "dbt/models/marts/mart_opportunity_evidence.sql",
+      "bytes": 1627,
+      "sha256": "8bd3aabf7f73da4ca719cce33292a4fd6669338f4d807adfef33d665f0f90395"
+    },
+    {
+      "path": "dbt/models/marts/mart_sourcing_opportunities.sql",
+      "bytes": 1202,
+      "sha256": "8474017092b3e083a067ee803ae9b4ee6c81e1a40d2ed10b73a52a3f741f715e"
+    },
+    {
+      "path": "dbt/models/marts/mart_sourcing_shortlist.sql",
+      "bytes": 995,
+      "sha256": "29b65cd96de25217abd8c0e7fb2a03d5be75eddea94f3d1b290cc139ed12ae54"
+    },
+    {
+      "path": "dbt/models/marts/schema.yml",
+      "bytes": 8947,
+      "sha256": "c67eec1817357be6ded8a04422167eeab870eebc704867920793ea8505bb9eea"
+    },
+    {
+      "path": "dbt/models/semantic/etsy_time_spine.sql",
+      "bytes": 301,
+      "sha256": "c1d1091474c5c04686e328989dfe76b871f7829968ce386164e6dd366966973f"
+    },
+    {
+      "path": "dbt/models/semantic/schema.yml",
+      "bytes": 257,
+      "sha256": "99292f3ecd000942ae65ecfb6b7b66031e89f2fc9d0bf5564220ef69b361ed71"
+    },
+    {
+      "path": "dbt/models/sources.yml",
+      "bytes": 208,
+      "sha256": "7d6c7fb691086e20fab4fd3557d4fe39f11ea1a38c7ad98a9328bf25cf6917a4"
+    },
+    {
+      "path": "dbt/models/staging/stg_etsy_listings.sql",
+      "bytes": 1360,
+      "sha256": "17642a1258b151fce467c92fc831f644ba94cd39a36c655dac044178bcb1e7a9"
+    },
+    {
+      "path": "dbt/models/staging/stg_etsy_shops.sql",
+      "bytes": 676,
+      "sha256": "3e749e23a73fa355c7f6f37d93905c6871f1805124e7c788d23e7a9959940dc0"
+    },
+    {
+      "path": "dbt/profiles.yml.example",
+      "bytes": 248,
+      "sha256": "00dd2fa775ca3abb43d824906bf45d7c1a35e4f28a6621b2f13edfaad99f89d6"
+    },
+    {
+      "path": "dbt/tests/assert_etsy_semantic_snapshot_grain.sql",
+      "bytes": 687,
+      "sha256": "a8dc84ac5bf161f418ab53acdfa545efafa8b4021f11952216d3fa5e6a062249"
+    },
+    {
+      "path": "docs/CURRENT_REPORT.md",
+      "bytes": 6097,
+      "sha256": "6064e29d52e235afd860d0d8a3c67e9f2c2470fbf2a7f858acb6ea385cd77400"
+    },
+    {
+      "path": "docs/DASHBOARD_WALKTHROUGH.md",
+      "bytes": 3946,
+      "sha256": "2bb0bd7456a20997cf7c9b7cba010b43933ac15b9e10af59c6111160d4bf9b4e"
+    },
+    {
+      "path": "docs/DECEMBER_SNAPSHOT.md",
+      "bytes": 2087,
+      "sha256": "20da11478c668e2329f236da5566323cf49b8c86e1c9f625145ec67d7335a045"
+    },
+    {
+      "path": "docs/GITHUB_SETUP.md",
+      "bytes": 2983,
+      "sha256": "60d2112981ba7d47835c0a3946f67c003720277098c3abc5a93bd84fd9ead1ce"
+    },
+    {
+      "path": "docs/LIMITATIONS.md",
+      "bytes": 3070,
+      "sha256": "ccb1fcc19eeba4188cb4ffca116a02461ba77d4ae777fbdef61a00a78f610c13"
+    },
+    {
+      "path": "docs/METHODOLOGY.md",
+      "bytes": 10175,
+      "sha256": "b8c6adbc10cf325d8c19ca90738b4d87c84e2441d6d18cea9e539d9df00b8d80"
+    },
+    {
+      "path": "docs/PACKAGING_NOTES.md",
+      "bytes": 1745,
+      "sha256": "7f443cc5c9fc333b8d6a8097dc2847d0ff139916eab03875cd225af45f23e939"
+    },
+    {
+      "path": "docs/PROJECT_STRUCTURE.md",
+      "bytes": 8624,
+      "sha256": "86dea8a2ef20c3179187a5dba58d2beed4efb187e6d0bdfbfe8c317e65a485ce"
+    },
+    {
+      "path": "docs/QUICKSTART.md",
+      "bytes": 5245,
+      "sha256": "79bbbecb132effb5549bfbc238669ee009bbe33436207ab0a711fc96bd084b7e"
+    },
+    {
+      "path": "docs/RESULTS.md",
+      "bytes": 3146,
+      "sha256": "9bda39da1a8a6cc6567feeb9df22afcd3dd4a6227aa4c8a748d03c6d9d8651c8"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "bytes": 2193,
+      "sha256": "3c4e519d8cf086d31c2e908bd12d77f9ed2f164cd8d34b53228e6cd6e9a2f601"
+    },
+    {
+      "path": "docs/SEMANTIC_LAYER.md",
+      "bytes": 4703,
+      "sha256": "1688a07cdc6bb9045ebabd25fb9d2c6e06408f8f51102ad803eda2317eb91ad8"
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "bytes": 5054,
+      "sha256": "38f005eb27744e909d776d3521bd3379f3be601133eec8396e53a86da69948d7"
+    },
+    {
+      "path": "docs/dataflow-guide.html",
+      "bytes": 10939,
+      "sha256": "4d345b3718d8faadb9501f5d72cda15121615d6f18765f7068f5a5037760ae94"
+    },
+    {
+      "path": "docs/images/dashboard/executive-decision-2026-09-24.png",
+      "bytes": 357792,
+      "sha256": "22eb85dac237063976107282cb3f7ed0844e2e60b38b235cf2544e6104ed6002"
+    },
+    {
+      "path": "docs/images/dashboard/overview-zh-2026-09-24.png",
+      "bytes": 203303,
+      "sha256": "0591a7b8814c2a7f19f3b9f8b0ef996ed617411260a3bf49bbebdd72448fae1a"
+    },
+    {
+      "path": "docs/images/dashboard/price-vs-demand-2026-09-24.png",
+      "bytes": 349701,
+      "sha256": "aa2a0395e3084e4de431b6104b192279830b7bd03e2e47772d4785ff4ef9c159"
+    },
+    {
+      "path": "docs/images/snapshot-2026-09-24.svg",
+      "bytes": 2933,
+      "sha256": "08243241b2d184747be6b28a0e53b7685dcd1639b5bd49bf608f3099b10b3d5b"
+    },
+    {
+      "path": "docs/results/dashboard-captures-2026-09-24.json",
+      "bytes": 1822,
+      "sha256": "d72b83cb4c7dd101be128101839bc1b8da31ada65a960b4fe4dffaa994c84733"
+    },
+    {
+      "path": "docs/results/snapshot-2026-09-24.json",
+      "bytes": 1841,
+      "sha256": "e510e28a42fb3a6ae6229bc4a663328c6898181cf0fbb604bbf65e90aa271086"
+    },
+    {
+      "path": "docs/results/snapshot-2026-12-12.json",
+      "bytes": 1893,
+      "sha256": "aa94d81ff8d650671fc9fcdaaa7e118321e34fa687c9d20b1d109c3828afa107"
+    },
+    {
+      "path": "looker-studio/README.md",
+      "bytes": 7424,
+      "sha256": "bfd7a5e065351afe92a0bd634ecc10e17aa863570a1f6c33049fe854b619f5e8"
+    },
+    {
+      "path": "looker-studio/dashboard_latest.sql",
+      "bytes": 1133,
+      "sha256": "8ff8457284d55cad6e53ff04f3681ad848eb177beaa9fd87ca2076524ac06cbb"
+    },
+    {
+      "path": "looker/README.md",
+      "bytes": 1316,
+      "sha256": "a39f07778fea34e2ee4ac6a6b5b1ef5b5b96335fa6969a610b1dd67c928a7069"
+    },
+    {
+      "path": "looker/dashboards/etsy_gtm.dashboard.lookml",
+      "bytes": 7381,
+      "sha256": "eeed7361f4f0e2e9911306f045e43ff7f5d6f8b7bfea392dc3cd6fc53a4aebf2"
+    },
+    {
+      "path": "looker/etsy_sourcing.model.lkml",
+      "bytes": 953,
+      "sha256": "a58c1b3a8b0188db659a9f69bc4a32f459e1bfe82a529b25bdff5cd1dd6b4ec3"
+    },
+    {
+      "path": "looker/views/competitor_listings.view.lkml",
+      "bytes": 3180,
+      "sha256": "3a01bec6ec6172b9636a553eef6e51eec4bc37476a8a2000a88cfbd5695f71a4"
+    },
+    {
+      "path": "looker/views/sourcing_opportunities.view.lkml",
+      "bytes": 2399,
+      "sha256": "4d68643cabc3c66af78d7573b0546848374bc57be7d2bf90edbb7ce866685718"
+    },
+    {
+      "path": "portfolio/etsy-sourcing-case-study.md",
+      "bytes": 6671,
+      "sha256": "1f3ee5a2187ba678b7154d1c3431861df348b0680509f6be24c3ef4a2fc19902"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 145,
+      "sha256": "f1551707155bc5961dd5f23f36758d44eca7f5094c4b00d8c3045f6acd104faa"
+    },
+    {
+      "path": "scripts/build_public_package.py",
+      "bytes": 5977,
+      "sha256": "c61e5e84d07494742e5c74f9d665917342b7ce00edc6a406cd997421b0f3a4ad"
+    },
+    {
+      "path": "scripts/check_semantic_snapshot.py",
+      "bytes": 4763,
+      "sha256": "5af5bf30746db8ef1e94be75619234c0cb3d67377176459b927e1da8a79a3c0b"
+    },
+    {
+      "path": "scripts/export_latest_gtm_data.py",
+      "bytes": 4255,
+      "sha256": "45fe568855d717f821f2ba2e121920fa6cca179700d6f1c3af5cf9fb58a25980"
+    },
+    {
+      "path": "scripts/export_market_segments.py",
+      "bytes": 2092,
+      "sha256": "edb1d1090b8f61691d5edbed35850e9fb14eaec513ba461ace3c25b336ccd293"
+    },
+    {
+      "path": "scripts/refresh_etsy_market.py",
+      "bytes": 20098,
+      "sha256": "a78cc114e2f356edecbf888fcc349c4a0c589cc9172b79d82e2dc378994dbb07"
+    },
+    {
+      "path": "scripts/report_etsy_market.py",
+      "bytes": 5391,
+      "sha256": "a465cd3ed0abccad5b92a08b24500925fe1656497a9b2018d49e58eda7049e7f"
+    },
+    {
+      "path": "scripts/verify_snapshot.py",
+      "bytes": 7794,
+      "sha256": "b6eab49c8051ec13d9f24db29d152816b1d58a8882a85e9834647986dadcb1e8"
+    },
+    {
+      "path": "src/etsy_sourcing/__init__.py",
+      "bytes": 22,
+      "sha256": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed"
+    },
+    {
+      "path": "src/etsy_sourcing/bq_loader.py",
+      "bytes": 3398,
+      "sha256": "8c3451358f4f928e18e62490a424fa48a47541363811644011c4b42ddcb5a9f7"
+    },
+    {
+      "path": "src/etsy_sourcing/client.py",
+      "bytes": 4593,
+      "sha256": "0146ed2b4ff820c2441ffba414c29c7f70662ea5bed1a627b24bdbb7ba201253"
+    },
+    {
+      "path": "src/etsy_sourcing/collector.py",
+      "bytes": 5317,
+      "sha256": "d60fb95ed1b2d6dc09690aaa234975125f91d90987b100f1c10af79ee0df3efa"
+    },
+    {
+      "path": "src/etsy_sourcing/gcs_loader.py",
+      "bytes": 654,
+      "sha256": "33ec16e774d8d00757218cdd72a29812055983f4b470851bfab5f9fe2834272c"
+    },
+    {
+      "path": "src/etsy_sourcing/io.py",
+      "bytes": 388,
+      "sha256": "b7bf613649b08a2ac0d93e7566418174b4bbaee752be7857310f1605c68e1002"
+    },
+    {
+      "path": "src/etsy_sourcing/settings.py",
+      "bytes": 1134,
+      "sha256": "7aba51a2d3fb81f471803637a228c124cb8b1280164c3b6b29795dd8876ff2e7"
+    },
+    {
+      "path": "src/etsy_sourcing/sourcing_brief.py",
+      "bytes": 964,
+      "sha256": "6cc71be511f8c5271599f9cf133df175cc06f235600eec0e1dc02dc0fd0d8d42"
+    },
+    {
+      "path": "tests/test_market_refresh.py",
+      "bytes": 3732,
+      "sha256": "a1c397d2dfe87ad919bfbc62c9ad8757007228b8436c0de87351a94a5d166ed2"
+    },
+    {
+      "path": "tests/test_sourcing.py",
+      "bytes": 1204,
+      "sha256": "f29d89be3304e63bbfefab5a1508995ebd2446ad34f98e4d35cfa53c33f580f9"
+    }
+  ]
+}

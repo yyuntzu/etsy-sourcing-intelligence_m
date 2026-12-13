@@ -1,0 +1,42 @@
+{
+  "capture_date": "2026-09-24",
+  "collection_date": "2026-09-24",
+  "scope": "Latest USD snapshot; no product-family selection",
+  "source_dataset": "eccomerce_analyst",
+  "dashboard_usd": {
+    "collection_date": "2026-09-24",
+    "listing_rows": 10935,
+    "segments": 1330,
+    "decisions": {
+      "SOURCE": 0,
+      "TEST": 13,
+      "VALIDATE": 81,
+      "WATCH": 714,
+      "AVOID": 522
+    },
+    "shop_coverage_pct": 69.81252857796068,
+    "candidate_segment_keys": 94,
+    "candidate_display_groups": 92
+  },
+  "capture_method": "Authentic Looker Studio presentation-mode screenshots, cropped to canvas; no values redrawn. Repository copies were converted from JPEG to PNG.",
+  "images": [
+    {
+      "file": "docs/images/dashboard/executive-decision-2026-09-24.png",
+      "sha256": "22eb85dac237063976107282cb3f7ed0844e2e60b38b235cf2544e6104ed6002",
+      "url": "https://datastudio.google.com/u/1/reporting/dedfb652-1316-4eaa-8ce3-529b1097f05c/page/p_2lgajk2m7d",
+      "original_sha256": "93d11cd2fbf12528d11e25817ddd86bc5a3fca2eeecb3fda8b2c901ec4385e75"
+    },
+    {
+      "file": "docs/images/dashboard/price-vs-demand-2026-09-24.png",
+      "sha256": "aa2a0395e3084e4de431b6104b192279830b7bd03e2e47772d4785ff4ef9c159",
+      "url": "https://datastudio.google.com/u/1/reporting/dedfb652-1316-4eaa-8ce3-529b1097f05c/page/p_kglheh6n7d",
+      "original_sha256": "72e2502401fe68d8eb45947622ce0a43b6cf8d667da2822ad064212ea84826f2"
+    },
+    {
+      "file": "docs/images/dashboard/overview-zh-2026-09-24.png",
+      "sha256": "0591a7b8814c2a7f19f3b9f8b0ef996ed617411260a3bf49bbebdd72448fae1a",
+      "url": "https://datastudio.google.com/u/1/reporting/dedfb652-1316-4eaa-8ce3-529b1097f05c/page/1Ar8F",
+      "original_sha256": "de0cd1a526949b0848e58dae357a89b38fcfa84a6cd3faf430987dabe84ec326"
+    }
+  ]
+}

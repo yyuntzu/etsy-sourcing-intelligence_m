@@ -1,0 +1,53 @@
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+application_default_credentials.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node.js
+node_modules
+
+# dbt generated files and local credentials
+dbt/target/
+dbt/logs/
+logs/
+dbt/dbt_packages/
+dbt/profiles.yml
+
+# Collected marketplace data (may be large and contain seller metadata)
+data/raw/
+etsy-data/raw/
+
+# Generated reports and working files
+output/
+outputs/
+tmp/
+*.inspect.ndjson
+
+# Local-language report builders retained outside the public English repository
+scripts/build_competitor_report.py
+scripts/build_gtm_decision_report.py
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Local reference repositories and the legacy folder spelling
+/ reference-github/
+/reference-github/
+
+# Historical exports and dbt machine identity
+/etsy-data/market_segments_*
+/dbt/.user.yml

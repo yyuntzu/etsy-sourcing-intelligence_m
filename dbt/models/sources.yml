@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: etsy_raw
+    database: "{{ env_var('GCP_PROJECT_ID') }}"
+    schema: "{{ env_var('BQ_RAW_DATASET', 'etsy_raw') }}"
+    tables:
+      - name: listings_raw
+      - name: shops_raw

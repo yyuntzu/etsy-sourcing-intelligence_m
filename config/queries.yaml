@@ -1,0 +1,84 @@
+market:
+  buyer_country: US
+  currency: USD
+  is_safe: true
+collection:
+  page_size: 100
+  max_pages_per_query: 3
+  sort_on: score
+  sort_order: desc
+  fetch_shop_details: true
+taxonomy:
+  query_prefix_product_family:
+    tote_: textile_accessory
+    spoon_: ceramic_tabletop
+    pottery_: ceramic_tabletop
+    servin_: ceramic_tabletop
+queries:
+  # 1. HANDWOVEN MEXICAN COTTON TOTE BAG
+  - {query_id: tote_generic, product_family: textile_accessory, query_group: category, market_scope: category_control, keywords: "tote bag"}
+  - {query_id: tote_cotton, product_family: textile_accessory, query_group: material, market_scope: category_control, keywords: "cotton tote bag"}
+  - {query_id: tote_woven, product_family: textile_accessory, query_group: construction, market_scope: category_control, keywords: "woven tote bag"}
+  - {query_id: tote_handwoven, product_family: textile_accessory, query_group: construction, market_scope: category_control, keywords: "handwoven tote bag"}
+  - {query_id: tote_artisan, product_family: textile_accessory, query_group: production, market_scope: category_control, keywords: "artisan tote bag"}
+  - {query_id: tote_handmade_cotton, product_family: textile_accessory, query_group: production, market_scope: category_control, keywords: "handmade cotton tote bag"}
+  - {query_id: tote_mexican, product_family: textile_accessory, query_group: origin, market_scope: mexican_direct, keywords: "mexican tote bag"}
+  - {query_id: tote_mexican_cotton, product_family: textile_accessory, query_group: material, market_scope: mexican_direct, keywords: "mexican cotton tote bag"}
+  - {query_id: tote_handwoven_mexican, product_family: textile_accessory, query_group: construction, market_scope: mexican_direct, keywords: "handwoven mexican tote bag"}
+  - {query_id: tote_mexican_artisan, product_family: textile_accessory, query_group: production, market_scope: mexican_direct, keywords: "mexican artisan tote bag"}
+  - {query_id: tote_chiapas, product_family: textile_accessory, query_group: region, market_scope: mexican_direct, keywords: "chiapas tote bag"}
+  - {query_id: tote_chiapas_handwoven, product_family: textile_accessory, query_group: region, market_scope: mexican_direct, keywords: "chiapas handwoven tote bag"}
+  - {query_id: tote_mexican_telar, product_family: textile_accessory, query_group: construction, market_scope: mexican_direct, keywords: "mexican telar tote bag"}
+  - {query_id: tote_mercado, product_family: textile_accessory, query_group: positioning, market_scope: mexican_direct, keywords: "mexican mercado tote bag"}
+  - {query_id: tote_colorful_woven, product_family: textile_accessory, query_group: color, market_scope: aesthetic, keywords: "colorful woven tote bag"}
+  - {query_id: tote_geometric_woven, product_family: textile_accessory, query_group: pattern, market_scope: aesthetic, keywords: "geometric woven tote bag"}
+  - {query_id: tote_embroidered_mexican, product_family: textile_accessory, query_group: construction, market_scope: aesthetic, keywords: "embroidered mexican tote bag"}
+  - {query_id: tote_boho_woven, product_family: textile_accessory, query_group: style, market_scope: aesthetic, keywords: "boho woven tote bag"}
+  - {query_id: tote_fair_trade, product_family: textile_accessory, query_group: value_prop, market_scope: purchase_intent, keywords: "fair trade artisan tote bag"}
+  - {query_id: tote_gift, product_family: textile_accessory, query_group: occasion, market_scope: purchase_intent, keywords: "artisan tote bag gift"}
+
+  # 2. SPOON REST
+  - {query_id: spoon_generic, product_family: ceramic_tabletop, query_group: category, market_scope: category_control, keywords: "spoon rest"}
+  - {query_id: spoon_ceramic, product_family: ceramic_tabletop, query_group: material, market_scope: category_control, keywords: "ceramic spoon rest"}
+  - {query_id: spoon_pottery, product_family: ceramic_tabletop, query_group: material, market_scope: category_control, keywords: "pottery spoon rest"}
+  - {query_id: spoon_handmade, product_family: ceramic_tabletop, query_group: production, market_scope: category_control, keywords: "handmade spoon rest"}
+  - {query_id: spoon_mexican, product_family: ceramic_tabletop, query_group: origin, market_scope: mexican_direct, keywords: "mexican spoon rest"}
+  - {query_id: spoon_talavera, product_family: ceramic_tabletop, query_group: style, market_scope: mexican_direct, keywords: "talavera spoon rest"}
+  - {query_id: spoon_handpainted_mexican, product_family: ceramic_tabletop, query_group: production, market_scope: mexican_direct, keywords: "hand painted mexican spoon rest"}
+  - {query_id: spoon_blue_white, product_family: ceramic_tabletop, query_group: color, market_scope: aesthetic, keywords: "blue white ceramic spoon rest"}
+  - {query_id: spoon_colorful, product_family: ceramic_tabletop, query_group: color, market_scope: aesthetic, keywords: "colorful ceramic spoon rest"}
+  - {query_id: spoon_housewarming, product_family: ceramic_tabletop, query_group: occasion, market_scope: purchase_intent, keywords: "spoon rest housewarming gift"}
+
+  # 3. MEXICAN POTTERY / DECORATIVE POTTERY
+  - {query_id: pottery_generic, product_family: ceramic_tabletop, query_group: category, market_scope: category_control, keywords: "handmade pottery"}
+  - {query_id: pottery_art, product_family: ceramic_tabletop, query_group: positioning, market_scope: category_control, keywords: "art pottery"}
+  - {query_id: pottery_decorative, product_family: ceramic_tabletop, query_group: positioning, market_scope: category_control, keywords: "decorative pottery"}
+  - {query_id: pottery_handpainted, product_family: ceramic_tabletop, query_group: production, market_scope: category_control, keywords: "hand painted pottery"}
+  - {query_id: pottery_mexican, product_family: ceramic_tabletop, query_group: origin, market_scope: mexican_direct, keywords: "mexican pottery"}
+  - {query_id: pottery_talavera, product_family: ceramic_tabletop, query_group: style, market_scope: mexican_direct, keywords: "talavera pottery"}
+  - {query_id: pottery_handpainted_mexican, product_family: ceramic_tabletop, query_group: production, market_scope: mexican_direct, keywords: "hand painted mexican pottery"}
+  - {query_id: pottery_mexican_folk_art, product_family: ceramic_tabletop, query_group: positioning, market_scope: mexican_direct, keywords: "mexican folk art pottery"}
+  - {query_id: pottery_oaxaca, product_family: ceramic_tabletop, query_group: region, market_scope: mexican_direct, keywords: "oaxaca pottery"}
+  - {query_id: pottery_puebla, product_family: ceramic_tabletop, query_group: region, market_scope: mexican_direct, keywords: "puebla pottery"}
+  - {query_id: pottery_tonala, product_family: ceramic_tabletop, query_group: region, market_scope: mexican_direct, keywords: "tonala pottery"}
+  - {query_id: pottery_colorful, product_family: ceramic_tabletop, query_group: color, market_scope: aesthetic, keywords: "colorful art pottery"}
+  - {query_id: pottery_modern, product_family: ceramic_tabletop, query_group: style, market_scope: aesthetic, keywords: "modern artisan pottery"}
+  - {query_id: pottery_home_decor, product_family: ceramic_tabletop, query_group: use_case, market_scope: purchase_intent, keywords: "artisan pottery home decor"}
+  - {query_id: pottery_housewarming, product_family: ceramic_tabletop, query_group: occasion, market_scope: purchase_intent, keywords: "handmade pottery housewarming gift"}
+
+  # 4. CERAMICA SERVIN — BRAND / CRAFT / PRODUCT BENCHMARKS
+  # Mexico City hand-decorated, high-fired, colorful utility ceramics.
+  - {query_id: servin_brand, product_family: ceramic_tabletop, query_group: supplier_reference, market_scope: mexican_direct, keywords: "ceramica servin"}
+  - {query_id: servin_handpainted_mexican, product_family: ceramic_tabletop, query_group: production, market_scope: mexican_direct, keywords: "hand painted mexican ceramics"}
+  - {query_id: servin_colorful_mexican, product_family: ceramic_tabletop, query_group: color, market_scope: mexican_direct, keywords: "colorful mexican pottery"}
+  - {query_id: servin_dot_pattern_pottery, product_family: ceramic_tabletop, query_group: pattern, market_scope: aesthetic, keywords: "colorful dot pattern pottery"}
+  - {query_id: servin_cobalt_blue_pottery, product_family: ceramic_tabletop, query_group: color, market_scope: aesthetic, keywords: "cobalt blue hand painted pottery"}
+  - {query_id: servin_dinnerware, product_family: ceramic_tabletop, query_group: product, market_scope: category_control, keywords: "hand painted ceramic dinnerware"}
+  - {query_id: servin_mexican_dinnerware, product_family: ceramic_tabletop, query_group: product, market_scope: mexican_direct, keywords: "mexican ceramic dinnerware set"}
+  - {query_id: servin_coffee_set, product_family: ceramic_tabletop, query_group: product, market_scope: mexican_direct, keywords: "mexican ceramic coffee set"}
+  - {query_id: servin_vase, product_family: ceramic_tabletop, query_group: product, market_scope: mexican_direct, keywords: "hand painted mexican ceramic vase"}
+  - {query_id: servin_jewelry_box, product_family: ceramic_tabletop, query_group: product, market_scope: mexican_direct, keywords: "mexican ceramic jewelry box"}
+  - {query_id: servin_planter, product_family: ceramic_tabletop, query_group: product, market_scope: mexican_direct, keywords: "hand painted mexican ceramic planter"}
+  - {query_id: servin_serving_tray, product_family: ceramic_tabletop, query_group: product, market_scope: mexican_direct, keywords: "hand painted mexican serving tray"}
+  - {query_id: servin_lead_free, product_family: ceramic_tabletop, query_group: value_prop, market_scope: purchase_intent, keywords: "lead free mexican pottery"}
+  - {query_id: servin_housewarming, product_family: ceramic_tabletop, query_group: occasion, market_scope: purchase_intent, keywords: "colorful pottery housewarming gift"}

@@ -1,0 +1,10 @@
+etsy_sourcing:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      dataset: "{{ env_var('BQ_ANALYTICS_DATASET', 'etsy_analytics') }}"
+      location: US
+      threads: 4
