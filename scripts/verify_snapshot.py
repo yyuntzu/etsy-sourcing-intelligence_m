@@ -18,6 +18,13 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def verify_capture_hashes(captures):
+    for capture in captures["images"]:
+        expected = capture["sha256"]
+        actual = hashlib.sha256((ROOT / capture["file"]).read_bytes()).hexdigest()
+        require(actual == expected, f"Capture image hash mismatch: {capture['file']}")
+
+
 def verify_december(source: Path | None = None):
     result = json.loads((ROOT / f"docs/results/snapshot-{DECEMBER_DAY}.json").read_text())
     require(result["collection_date"] == DECEMBER_DAY, "Collection date mismatch")
@@ -31,6 +38,19 @@ def verify_december(source: Path | None = None):
             "Invalid listing and observation totals")
     shop = result["usd_shop_metrics"]
     require(0 <= shop["same_day"] <= shop["available"] <= result["usd_listings"], "Invalid shop coverage")
+    captures = json.loads((ROOT / f"docs/results/dashboard-captures-{DECEMBER_DAY}.json").read_text())
+    require(captures["collection_date"] == DECEMBER_DAY, "Capture snapshot date mismatch")
+    capture_usd = captures["usd_dashboard"]
+    for capture, listings, decisions in (
+        (captures["all_currencies"], result["listings"], counts),
+        (capture_usd, result["usd_listings"], usd_counts),
+    ):
+        require(capture["listings"] == listings and capture["segments"] == sum(decisions.values())
+                and capture["decisions"] == decisions, "Capture metrics mismatch")
+    require(capture_usd["shop_metrics"] == shop, "Capture shop coverage mismatch")
+    require(capture_usd["candidate_segment_keys"] == sum(usd_counts[k] for k in ("SOURCE", "TEST", "VALIDATE")),
+            "Capture candidate key mismatch")
+    verify_capture_hashes(captures)
     if source:
         raw = source.read_bytes()
         expected = result["private_export_sha256"][f"gtm-data-{DECEMBER_DAY}.json"]
@@ -51,6 +71,9 @@ def verify_december(source: Path | None = None):
         usd = [r for r in opportunities if r["currency"] == "USD"]
         require(Counter(r["recommended_decision"] for r in usd) == Counter(usd_counts),
                 "USD decision totals mismatch")
+        groups = {(r["recommended_decision"], tuple(r["segment_key"].split("|")[2:7])) for r in usd
+                  if r["recommended_decision"] in ("SOURCE", "TEST", "VALIDATE")}
+        require(len(groups) == capture_usd["candidate_display_groups"], "Candidate label-group mismatch")
     print(f"Verified {DECEMBER_DAY}: {result['listings']:,} listings; {sum(counts.values()):,} segments")
     print("USD | " + " | ".join(f"{label}: {usd_counts[label]:,}" for label in DECISIONS))
     print("Scope: private source hash and records checked." if source else "Scope: included aggregate consistency only; no cloud calls.")
@@ -71,8 +94,7 @@ def verify(source: Path | None = None):
     captures = json.loads((ROOT / f"docs/results/dashboard-captures-{result['collection_date']}.json").read_text())
     require(captures["collection_date"] == result["collection_date"], "Capture snapshot date mismatch")
     require(captures["dashboard_usd"] == dashboard, "Capture metrics mismatch")
-    for capture in captures["images"]:
-        require(hashlib.sha256((ROOT / capture["file"]).read_bytes()).hexdigest() == capture["sha256"], "Capture image hash mismatch")
+    verify_capture_hashes(captures)
     if source:
         raw = source.read_bytes()
         require(hashlib.sha256(raw).hexdigest() == result["source_sha256"], "Source SHA-256 mismatch")

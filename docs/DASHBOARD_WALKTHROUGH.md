@@ -1,51 +1,51 @@
 # Looker Studio dashboard walkthrough
 
-[Project overview](../README.md) · [Case study](../portfolio/etsy-sourcing-case-study.md) · [Results](RESULTS.md)
+[Project overview](../README.md) · [Portfolio case study](../portfolio/etsy-sourcing-case-study.md) · [December results](DECEMBER_SNAPSHOT.md) · [September baseline](RESULTS.md)
 
-Both English pages were captured from the live report on **September 24, 2026**, after reconnecting it to the refreshed dbt dataset. Their analytical collection date is **2026-09-24 UTC**, matching the README and export. Screenshots are authentic report captures, not mockups.
+These screenshots show the **December 12, 2026 (UTC)** collection snapshot. The December Overview report shows all currencies. The two English pages show the USD dashboard subset.
 
-## Chinese overview (page 1)
+## December Overview · All currencies
 
-![Chinese overview, September 24 snapshot](images/dashboard/overview-zh-2026-09-24.png)
+![December Overview with the all-currency BigQuery totals](images/dashboard/december-overview-2026-12-12.png)
 
-The first page uses the same latest-date USD source. Its scorecards and leading candidates match the English executive page. The obsolete fixed date was replaced with a latest-source-date description.
+The overview presents a fixed visual summary of the December BigQuery query. Its **Snapshot Data** page queries the same date directly in BigQuery for the underlying totals. [Open December Overview](https://datastudio.google.com/u/1/reporting/2f85a441-ecf6-4172-9412-5b13cd118aaa/page/87UFG) · [Open Snapshot Data](https://datastudio.google.com/u/1/reporting/2f85a441-ecf6-4172-9412-5b13cd118aaa/page/p_b745s9d79d)
 
-## Executive decision
+| Measure | All currencies | USD dashboard |
+|---|---:|---:|
+| Unique listings | 13,683 | 10,882 |
+| Product segments | 1,725 | 1,385 |
+| SOURCE | 0 | 0 |
+| TEST | 13 | 11 |
+| VALIDATE | 99 | 84 |
+| WATCH | 1,009 | 820 |
+| AVOID | 604 | 470 |
 
-![Executive dashboard, September 24 USD snapshot](images/dashboard/executive-decision-2026-09-24.png)
+## Executive Decision · USD
 
-[Open the source page](https://datastudio.google.com/u/1/reporting/dedfb652-1316-4eaa-8ce3-529b1097f05c/page/p_2lgajk2m7d).
+![December Executive Decision page with USD scorecards and the candidate table](images/dashboard/executive-decision-2026-12-12.png)
 
-| Verified displayed measure | Value |
-|---|---:|
-| USD listings | 10,935 |
-| USD segments | 1,330 |
-| TEST candidates | 13 |
-| SOURCE candidates | 0 |
-| Shop-metrics coverage | 69.81% |
+Both English pages display **10,882 USD listings**, **1,385 USD segments**, **11 TEST**, **0 SOURCE**, and **84.10% shop-metrics coverage**. Coverage includes current and historical shop metrics. **62.5%** of USD listings have shop metrics from the same collection date. [Open Executive Decision](https://datastudio.google.com/u/1/reporting/dedfb652-1316-4eaa-8ce3-529b1097f05c/page/p_2lgajk2m7d)
 
-The scatter plot compares opportunity with evidence, while the candidate table adds demand and observed prices. The top displayed TEST segment is `spoon_rest / talavera / unspecified / ceramic / blue_white`: evidence **80.9**, demand **69.92**, opportunity **62.2**, and displayed median price **$35**. The next two displayed TEST candidates are Talavera ceramic dinnerware sets and floral ceramic planters. These are research leads; displayed prices remain provisional because segment aggregation is not currency-normalized.
+The scatter plot compares opportunity and evidence. The candidate table adds demand and median asking price. The five leading displayed TEST candidates are ranked by evidence.
 
-The proposed 6–8 week validation plan covers supplier quotes, MOQ, landed cost, impressions, conversion, margin, breakage, and returns. It is a future plan, not a completed experiment.
+| Segment | Evidence | Demand | Opportunity | Displayed median price |
+|---|---:|---:|---:|---:|
+| Talavera ceramic dinnerware set | 82.6 | 62.93 | 61.2 | $160.00 |
+| Blue-and-white Talavera ceramic spoon rest | 80.9 | 70.82 | 63.1 | $35.00 |
+| Rustic ceramic mug | 78.9 | 78.10 | 64.4 | $29.99 |
+| Neutral floral Talavera ceramic spoon rest | 76.8 | 66.31 | 60.3 | $35.00 |
+| Multicolor geometric Talavera ceramic planter | 75.1 | 62.93 | 60.3 | $65.00 |
 
-The table's 92 displayed groups reconcile to 94 USD TEST/VALIDATE segment keys: its abbreviated label merges keys that differ in product family or vessel type. [Grain reconciliation](RESULTS.md). Scores in grouped rows should not be interpreted as unique full-key records.
+The candidate table shows **92 display groups** from **95 USD TEST and VALIDATE segment keys**. Its shortened label combines segments that differ in product family or vessel type. Use the full segment key for distinct counts.
 
-## Price versus demand
+The proposed 6–8 week validation plan covers supplier quotes, minimum order quantity, landed cost, a small listing test, and a review of conversion, margin, breakage, and returns.
 
-![Price versus demand, September 24 USD snapshot](images/dashboard/price-vs-demand-2026-09-24.png)
+## Price vs Demand · USD
 
-[Open the source page](https://datastudio.google.com/u/1/reporting/dedfb652-1316-4eaa-8ce3-529b1097f05c/page/p_kglheh6n7d).
+![December Price vs Demand page showing observed listing counts and demand scores](images/dashboard/price-vs-demand-2026-12-12.png)
 
-The horizontal axis shows median price on a compressed symlog scale; the vertical axis shows demand score. Bubble size represents observed listing count, not product sales. Compare similar product types and styles before considering a premium-positioning hypothesis. The single-color legends do not encode decision classes.
-
-## Consistent date, explicit scope
-
-All public result artifacts now use September 24. The full export contains 13,689 listings and 1,648 segments; the USD-filtered dashboard contains 10,935 listings and 1,330 segments. This difference is expected currency scope. The source query selects the latest warehouse date automatically; stored screenshots remain dated artifacts and must be recaptured after a future refresh.
-
-Shop coverage includes historical metrics. Favorites and shop-level sales velocity remain demand proxies, and a USD report filter does not fix upstream currency mixing. These limitations were not removed by the date correction.
+The horizontal axis shows the displayed segment median price on a compressed scale. The vertical axis shows the demand score. Bubble size represents observed listing count, and the single-color legend represents product segments. Compare similar products when investigating price positioning. Favorites and shop-level sales velocity are demand proxies. Because segment prices can mix currencies upstream, verify currency-comparable prices before using the chart for sourcing decisions. [Open Price vs Demand](https://datastudio.google.com/u/1/reporting/dedfb652-1316-4eaa-8ce3-529b1097f05c/page/p_kglheh6n7d)
 
 ## Capture provenance
 
-The screenshots were captured in Looker Studio presentation mode and cropped to the report canvas. Browser chrome and account UI are excluded. No chart marks or values were redrawn. The same embedded source serves 35 report charts; access permissions were unchanged. Static historical reference pages are archival, not evidence for the current snapshot.
-
-[Capture metadata and image hashes](results/dashboard-captures-2026-09-24.json). Live access depends on existing permissions; public access has not been verified.
+The supplied Looker Studio screenshots were captured on **December 13, 2026 (U.S. Central Time)**. The English pages select the latest published BigQuery date, so their live values may change after a later refresh. The saved December images and the separate September captures preserve each dated view. Live report access follows the reports’ sharing settings. [December capture metadata and image hashes](results/dashboard-captures-2026-12-12.json) · [September capture metadata](results/dashboard-captures-2026-09-24.json)

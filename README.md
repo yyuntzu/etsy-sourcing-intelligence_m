@@ -52,9 +52,18 @@ Before buying inventory, verify supplier origin and specifications, minimum orde
 
 ## Looker Studio dashboard
 
-![Executive Decision Dashboard for the September 24, 2026 USD snapshot](docs/images/dashboard/executive-decision-2026-09-24.png)
+![December Overview showing the December 12 BigQuery totals across all currencies](docs/images/dashboard/december-overview-2026-12-12.png)
 
-The saved screenshots and portfolio case study document the **September 24, 2026** baseline. The dashboard query selects the latest published BigQuery date and filters to USD listings. The live English Executive Decision page was checked against the December 12 export. Its listing count, segment count, TEST and SOURCE totals, shop coverage, and leading candidates match. [Dashboard walkthrough](docs/DASHBOARD_WALKTHROUGH.md) · [Open the live report](https://datastudio.google.com/u/1/reporting/dedfb652-1316-4eaa-8ce3-529b1097f05c/page/p_2lgajk2m7d)
+The **December Overview** shows the fixed December 12 BigQuery snapshot across all currencies. Its **Snapshot Data** page queries the same date directly in BigQuery. The English Executive Decision and Price vs Demand pages show the USD subset and select the latest published warehouse date. The screenshots below show December 12. [Dashboard walkthrough](docs/DASHBOARD_WALKTHROUGH.md) · [Open December Overview](https://datastudio.google.com/u/1/reporting/2f85a441-ecf6-4172-9412-5b13cd118aaa/page/87UFG)
+
+<details>
+<summary>December USD dashboard screenshots</summary>
+
+![Executive Decision dashboard for the December 12, 2026 USD snapshot](docs/images/dashboard/executive-decision-2026-12-12.png)
+
+![Price vs Demand dashboard for the December 12, 2026 USD snapshot](docs/images/dashboard/price-vs-demand-2026-12-12.png)
+
+</details>
 
 ## Data pipeline
 
@@ -86,7 +95,7 @@ python3 scripts/verify_snapshot.py
 python3 scripts/verify_snapshot.py --date 2026-12-12
 ```
 
-The first command checks the September 24 aggregate and dashboard capture hashes. The second checks the December 12 aggregate totals. The showcase includes both public aggregates and omits private listing-level data and credentials.
+These commands check the September and December aggregates and their dashboard capture hashes. The showcase includes both public aggregates and omits private listing-level data and credentials.
 
 ## Run the pipeline
 

@@ -1,0 +1,54 @@
+{
+  "collection_date": "2026-12-12",
+  "capture_date": "2026-12-13",
+  "capture_timezone": "America/Chicago",
+  "capture_method": "User-supplied Looker Studio screenshot files preserved byte for byte.",
+  "all_currencies": {
+    "listings": 13683,
+    "segments": 1725,
+    "decisions": {
+      "SOURCE": 0,
+      "TEST": 13,
+      "VALIDATE": 99,
+      "WATCH": 1009,
+      "AVOID": 604
+    }
+  },
+  "usd_dashboard": {
+    "listings": 10882,
+    "segments": 1385,
+    "decisions": {
+      "SOURCE": 0,
+      "TEST": 11,
+      "VALIDATE": 84,
+      "WATCH": 820,
+      "AVOID": 470
+    },
+    "shop_metrics": {
+      "available": 9152,
+      "same_day": 6801
+    },
+    "candidate_segment_keys": 95,
+    "candidate_display_groups": 92
+  },
+  "images": [
+    {
+      "file": "docs/images/dashboard/december-overview-2026-12-12.png",
+      "scope": "all_currencies",
+      "sha256": "5d3d81b41780ebcd1aa50ebb348c4a328335d3ea4f5a9c0a42b89ba28f012985",
+      "url": "https://datastudio.google.com/u/1/reporting/2f85a441-ecf6-4172-9412-5b13cd118aaa/page/87UFG"
+    },
+    {
+      "file": "docs/images/dashboard/executive-decision-2026-12-12.png",
+      "scope": "usd",
+      "sha256": "9a687bee96a9b1715c085ddde596a8aed2188dd6ccc91ed00073beca4f27fb42",
+      "url": "https://datastudio.google.com/u/1/reporting/dedfb652-1316-4eaa-8ce3-529b1097f05c/page/p_2lgajk2m7d"
+    },
+    {
+      "file": "docs/images/dashboard/price-vs-demand-2026-12-12.png",
+      "scope": "usd",
+      "sha256": "b13715b5771ad920bfa714672bbfb7a1791c57e01fc5194e06cf57601d50928f",
+      "url": "https://datastudio.google.com/u/1/reporting/dedfb652-1316-4eaa-8ce3-529b1097f05c/page/p_kglheh6n7d"
+    }
+  ]
+}
