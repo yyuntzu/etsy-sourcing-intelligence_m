@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-14T05:50:59.368233+00:00",
+  "created_utc": "2026-12-14T05:54:57.005772+00:00",
   "file_count_excluding_manifest": 80,
   "files": [
     {
@@ -309,8 +309,8 @@
     },
     {
       "path": "portfolio/etsy-sourcing-case-study.md",
-      "bytes": 6671,
-      "sha256": "1f3ee5a2187ba678b7154d1c3431861df348b0680509f6be24c3ef4a2fc19902"
+      "bytes": 6826,
+      "sha256": "473e67b54703780720864696992d67df0ffee63ac7d184ef3617fd82467af384"
     },
     {
       "path": "requirements.txt",

@@ -36,33 +36,40 @@ The opportunity score combines demand proxies, price power, and competition adva
 
 The intended next actions are supplier validation, controlled testing, monitoring, or rejection. A favorable label does not replace landed-cost analysis or a real market test.
 
-## Latest findings — December 12, 2026
+## Latest findings — December 12, 2026 (UTC)
 
-The U.S. buyer search configuration returned **13,683 distinct listings**. The dashboard's USD scope contained **10,882 listings** across **1,385 product segments**. It identified **11 TEST**, **84 VALIDATE**, and **0 SOURCE** segments.
+![December 12 Looker Studio overview showing the all-currency BigQuery snapshot](../docs/images/dashboard/december-overview-2026-12-12.png)
 
-Talavera ceramic dinnerware sets led the USD TEST shortlist by evidence score (82.6). Blue-and-white Talavera spoon rests remained on the shortlist, with opportunity **63.1** and evidence **80.9** across **13 listings**. These are leads for supplier quotes, samples, and a controlled pilot. [December snapshot and candidate details](../docs/DECEMBER_SNAPSHOT.md)
+The U.S. buyer search configuration collected **15,944 observations across 59 searches**. After deduplication, the all-currency BigQuery snapshot contained **13,683 listings** across **1,725 product segments**. It identified **13 TEST**, **99 VALIDATE**, and **0 SOURCE** segments. [December snapshot and candidate details](../docs/DECEMBER_SNAPSHOT.md)
+
+### Executive Decision and Price vs Demand · USD
+
+![December 12 Executive Decision dashboard showing USD scorecards and ranked candidates](../docs/images/dashboard/executive-decision-2026-12-12.png)
+
+The USD dashboard showed **10,882 listings**, **1,385 segments**, **11 TEST**, **84 VALIDATE**, and **0 SOURCE**. Shop metrics covered **84.10%** of USD listings, with **62.5%** carrying shop data from the same collection date.
+
+Talavera ceramic dinnerware sets led the USD TEST shortlist by evidence (**82.6**, opportunity **61.2**, **34 listings**). Blue-and-white Talavera spoon rests scored **80.9** on evidence and **63.1** on opportunity across **13 listings**. The shortlist helps prioritize supplier quotes, samples, and a controlled pilot.
+
+![December 12 Price vs Demand dashboard comparing demand scores and displayed median prices](../docs/images/dashboard/price-vs-demand-2026-12-12.png)
+
+The pricing page compares demand signals with displayed segment median prices. Bubble size represents observed listing count. Currency mixing can affect the upstream median, so price comparisons require currency normalization. The saved captures show the December snapshot. The live USD pages select the latest published warehouse date. [Dashboard walkthrough and capture provenance](../docs/DASHBOARD_WALKTHROUGH.md)
 
 ## Verified baseline — September 24, 2026
 
 ![September 24 screening output](../docs/images/snapshot-2026-09-24.svg)
 
-The refreshed pipeline completed **59 searches**, collected **15,944 observations**, and produced **13,689 unique listings across 1,648 segments**. The all-currency evidence-adjusted result is **13 TEST, 90 VALIDATE, 888 WATCH, 657 AVOID, and 0 SOURCE**. All 15 dbt models and 18 tests passed.
+The September pipeline completed **59 searches**, collected **15,944 observations**, and produced **13,689 unique listings across 1,648 segments**. The all-currency result was **13 TEST, 90 VALIDATE, 888 WATCH, 657 AVOID, and 0 SOURCE**. The refresh collected current details for 2,169 shops. All 15 dbt models and 18 tests passed.
 
-These outputs guide research; they are not evidence of sales or profitability. Fresh shop records cover 2,169 shops, with historical metrics retained where available. Currency normalization remains necessary before relying on price-sensitive rankings.
+The September USD dashboard showed **10,935 listings**, **1,330 segments**, **13 TEST**, **0 SOURCE**, and **69.81% shop-metrics coverage**. The blue-and-white Talavera ceramic spoon rest led the displayed TEST candidates by evidence (**80.9**, demand **69.92**, opportunity **62.2**, displayed median price **$35**). The saved captures document the September refresh that aligned the dashboard's data source with the pipeline's dbt mart. [September results and provenance](../docs/RESULTS.md)
 
-## Dashboard walkthrough: making the analysis usable
+<details>
+<summary>September 24 Looker Studio captures</summary>
 
-![Updated executive decision dashboard](../docs/images/dashboard/executive-decision-2026-09-24.png)
+![September 24 Executive Decision dashboard](../docs/images/dashboard/executive-decision-2026-09-24.png)
 
-The saved dashboard capture shows the September 24 USD baseline with **10,935 listings, 1,330 segments, 13 TEST candidates, 0 SOURCE candidates, and 69.81% shop-metrics coverage**.
+![September 24 Price vs Demand dashboard](../docs/images/dashboard/price-vs-demand-2026-09-24.png)
 
-The highest-evidence displayed TEST segment is a blue-and-white Talavera ceramic spoon rest: evidence **80.9**, demand **69.92**, opportunity **62.2**, and displayed median price **$35**. It is a lead for supplier quotes and controlled testing, not a purchase recommendation. Price comparability remains provisional.
-
-![Updated price versus demand dashboard](../docs/images/dashboard/price-vs-demand-2026-09-24.png)
-
-The pricing page compares demand proxies with segment prices, using observed listing count as bubble size. It supports investigation of comparable markets rather than claiming willingness to pay or unit sales.
-
-The September refresh resolved a reporting defect. The dashboard queried a stale dataset while repository evidence used a newer export. Reconnecting the source to the pipeline's dbt mart aligned the saved September captures and their public summary. The live dashboard now selects the latest published date. [Dashboard walkthrough and provenance](../docs/DASHBOARD_WALKTHROUGH.md)
+</details>
 
 ## What the project demonstrates
 
@@ -77,7 +84,3 @@ The September refresh resolved a reporting defect. The dashboard queried a stale
 The packaging review surfaced two concrete engineering priorities: segment prices currently mix currencies, and same-day local collection can overwrite earlier files. These are documented constraints, not features to hide behind polished results. Addressing them, validating the taxonomy, and connecting supplier economics would make the next iteration more reliable.
 
 The next business milestone is a controlled pilot with actual costs, conversion, and margin measurements. The report link is included in the dashboard supplement with its existing access permissions; a confirmed personal contribution statement remains a publication follow-up.
-
----
-
-*Website handoff: this English case study is content for a future portfolio website. The summary illustration is generated from verified aggregate counts; both dashboard screenshots are authentic September 24 captures. Replace relative links when adapting it to another site.*
